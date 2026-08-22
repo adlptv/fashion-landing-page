@@ -1,0 +1,43 @@
+<section class="manifesto" id="cerita">
+  <div class="wrap">
+    <p class="eyebrow rv">Manifesto</p>
+    <h2 class="manifesto__text" id="manifestoText">
+      {[
+        'Kami tidak mengejar musim.',
+        'Kami menjahit saat kain sudah ada,',
+        'bukan saat kalender memaksa.',
+        'Setiap lembar kain punya nomor —',
+        'dan setiap nomor punya cerita.',
+      ].map((line) => (
+        <span class="m-line"><span>{line}</span></span>
+      ))}
+    </h2>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    padding-block: var(--space-xl);
+    background: var(--color-paper);
+  }
+  .manifesto .eyebrow { margin-bottom: var(--space-md); }
+  .manifesto__text {
+    max-width: 22ch;
+    font-size: clamp(1.7rem, 4.2vw, 3.4rem);
+    line-height: 1.18;
+  }
+  .m-line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.04em;
+  }
+  .m-line > span {
+    display: block;
+    will-change: transform;
+    opacity: 0.14; /* gsap raises this as the line crosses centre */
+  }
+
+  @media (max-width: 700px) {
+    .manifesto { padding-block: var(--space-lg); }
+  }
+</style>

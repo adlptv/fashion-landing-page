@@ -1,0 +1,14 @@
+# build output
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.*
+
+# os / editor
+Thumbs.db
+.DS_Store

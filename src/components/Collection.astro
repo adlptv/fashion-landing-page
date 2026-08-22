@@ -1,0 +1,157 @@
+---
+const looks = [
+  {
+    img: '/images/col-1.jpg',
+    no: '001',
+    name: 'Kemeja Tanah',
+    fabric: 'Linen Tencel · Washed Olive',
+    price: 'Rp 1.290.000',
+  },
+  {
+    img: '/images/col-2.jpg',
+    no: '002',
+    name: 'Jas Slip-On',
+    fabric: 'Wool Blend · Charcoal',
+    price: 'Rp 2.150.000',
+  },
+  {
+    img: '/images/col-3.jpg',
+    no: '003',
+    name: 'Dress Kala',
+    fabric: 'Katun Organik · Ecru',
+    price: 'Rp 1.690.000',
+  },
+  {
+    img: '/images/col-4.jpg',
+    no: '004',
+    name: 'Trench Arus',
+    fabric: 'Gabardine Recycled · Ink',
+    price: 'Rp 2.450.000',
+  },
+];
+---
+
+<section class="collection" id="koleksi">
+  <div class="collection__head wrap">
+    <p class="eyebrow rv">Koleksi Kapsul — 001 “Tanah”</p>
+    <h2 class="collection__title rv">Empat potongan, satu bahasa.</h2>
+    <p class="collection__hint" aria-hidden="true">Geser →</p>
+  </div>
+
+  <div class="collection__viewport" data-cursor>
+    <div class="collection__track" id="colTrack">
+      {looks.map((l, i) => (
+        <article class="panel">
+          <figure class="panel__fig">
+            <img src={l.img} alt={`${l.name} — ${l.fabric}`} loading="lazy" />
+          </figure>
+          <div class="panel__meta">
+            <span class="panel__no">{l.no}</span>
+            <h3 class="panel__name">{l.name}</h3>
+            <p class="panel__fabric">{l.fabric}</p>
+            <p class="panel__price">{l.price}</p>
+          </div>
+        </article>
+      ))}
+
+      <!-- closing CTA panel -->
+      <article class="panel panel--cta">
+        <p class="panel__no">005</p>
+        <h3 class="panel__name">Potongan berikutnya?<br />Nomor kamu.</h3>
+        <a href="#pre-order" class="btn btn--ghost-light" data-cursor>Pesan Nomor</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .collection {
+    background: var(--color-paper-2);
+    padding-block: var(--space-lg) var(--space-xl);
+    border-top: var(--rule-hairline);
+  }
+  .collection__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+  .collection__title { font-size: var(--text-3xl); }
+  .collection__hint { margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); letter-spacing: 0.18em; }
+
+  /* pinned horizontal strip */
+  .collection__viewport { overflow: clip; }
+  .collection__track {
+    display: flex;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    width: max-content;
+  }
+
+  .panel {
+    width: clamp(min(78vw, 420px), 34vw, 520px);
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .panel__fig {
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border: var(--rule-hairline);
+    background: var(--color-paper-3);
+  }
+  .panel__fig img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+  }
+  .panel:hover .panel__fig img { transform: scale(1.045); }
+
+  .panel__meta {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'no name price'
+      'no fabric price';
+    column-gap: var(--space-sm);
+    align-items: baseline;
+  }
+  .panel__no {
+    grid-area: no;
+    font-size: var(--text-xs);
+    letter-spacing: 0.22em;
+    color: var(--color-muted);
+    align-self: start;
+  }
+  .panel__name { grid-area: name; font-size: var(--text-xl); line-height: 1.15; }
+  .panel__fabric { grid-area: fabric; font-size: var(--text-xs); color: var(--color-muted); letter-spacing: 0.08em; }
+  .panel__price { grid-area: price; font-size: var(--text-sm); letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* CTA panel */
+  .panel--cta {
+    aspect-ratio: auto;
+    min-height: 60vh;
+    place-content: center;
+    justify-items: start;
+    gap: var(--space-md);
+    border: 1px solid oklch(96% 0.01 100 / 0.25);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: var(--space-md);
+  }
+  .panel--cta .panel__no { color: var(--color-clay); }
+  .panel--cta .panel__name { font-size: var(--text-3xl); }
+
+  @media (max-width: 860px) {
+    /* unpinned native horizontal swipe on small screens */
+    .collection__viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .collection__track { padding-inline: clamp(1.25rem, 5vw, 4rem); }
+    .panel { width: min(82vw, 420px); scroll-snap-align: center; }
+    .collection__hint { display: none; }
+  }
+</style>

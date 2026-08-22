@@ -1,0 +1,110 @@
+---
+const rows = [
+  {
+    img: '/images/look-1.jpg',
+    alt: 'Potret model dengan outer oversized bernuansa earth',
+    caption: 'Lembar 01 — “Tanah”, ditembak di Bandung',
+    span: 'tall-left',
+    depth: '0.12',
+  },
+  {
+    img: '/images/look-2.jpg',
+    alt: 'Model dalam dress linen warna netral',
+    caption: 'Lembar 02 — studi lipatan',
+    span: 'short-right',
+    depth: '-0.08',
+  },
+  {
+    img: '/images/look-3.jpg',
+    alt: 'Model studio dengan set kemeja ecru',
+    caption: 'Lembar 03 — potret studio',
+    span: 'mid-center',
+    depth: '0.1',
+  },
+  {
+    img: '/images/look-4.jpg',
+    alt: 'Detail pasangan berpakaian tonal',
+    caption: 'Lembar 04 — sepasang, tonal',
+    span: 'wide-end',
+    depth: '-0.12',
+  },
+];
+---
+
+<section class="lookbook" id="lookbook">
+  <div class="wrap">
+    <div class="lookbook__head">
+      <p class="eyebrow rv">Lookbook</p>
+      <h2 class="rv">Empat lembar, satu hari pengambilan gambar.</h2>
+    </div>
+
+    <div class="lookbook__grid">
+      {rows.map((r) => (
+        <figure class={`cell cell--${r.span}`}>
+          <img src={r.img} alt={r.alt} loading="lazy" data-parallax={r.depth} />
+          <figcaption>{r.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lookbook {
+    padding-block: var(--space-xl);
+    background: var(--color-paper);
+    border-top: var(--rule-hairline);
+  }
+  .lookbook__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+  .lookbook__head h2 {
+    font-size: var(--text-3xl);
+    max-width: 18ch;
+  }
+
+  /* asymmetric editorial grid */
+  .lookbook__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 2rem);
+  }
+  .cell { margin: 0; display: grid; gap: 0.8rem; align-content: start; }
+  .cell img {
+    width: 100%;
+    height: auto;
+    border: var(--rule-hairline);
+    will-change: transform;
+  }
+
+  /* spans tuned per image aspect */
+  .cell--tall-left  { grid-column: 1 / span 7; }
+  .cell--tall-left img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .cell--short-right { grid-column: 9 / span 4; grid-row: 1; margin-top: 22vh; }
+  .cell--short-right img { aspect-ratio: 3 / 4; object-fit: cover; }
+  .cell--mid-center { grid-column: 3 / span 6; }
+  .cell--mid-center img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .cell--wide-end   { grid-column: 10 / span 3; grid-row: 2; margin-top: -14vh; }
+  .cell--wide-end img { aspect-ratio: 3 / 4; object-fit: cover; }
+
+  figcaption {
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 700px) {
+    .lookbook__grid { display: grid; gap: var(--space-md); }
+    [class^='cell--'],
+    [class*=' cell--'] {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      margin-top: 0 !important;
+    }
+  }
+</style>

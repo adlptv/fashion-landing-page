@@ -1,0 +1,201 @@
+---
+const values = [
+  ['Kain lebih dulu', 'Desain mengikuti kain yang tersisa — bukan sebaliknya.'],
+  ['Jahitan bernomor', 'Setiap unit dicatat. Kamu tahu nomor berapa yang kamu pakai.'],
+  ['Perbaiki, bukan ganti', 'Gratis perbaikan jahitan seumur pemakaian pertama.'],
+];
+---
+
+<section class="values" id="values">
+  <div class="wrap">
+    <div class="values__grid">
+      {values.map(([t, d], i) => (
+        <article class="value rv">
+          <p class="value__no">0{i + 1}</p>
+          <h3>{t}</h3>
+          <p class="value__desc">{d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="pre-order">
+  <div class="wrap">
+    <div class="footer__cta">
+      <h2 class="footer__title">Koleksi berikutnya dibuka<br />22 Agustus, 10.00 WIB.</h2>
+      <form class="footer__form" id="poForm" novalidate>
+        <label class="sr-only" for="email">Alamat email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="email@kamu.id"
+          autocomplete="email"
+          required
+        />
+        <button class="btn btn--solid" type="submit" data-cursor>Ingatkan Saya</button>
+      </form>
+      <p class="footer__formnote" id="formNote" role="status"></p>
+    </div>
+
+    <div class="footer__meta">
+      <div class="footer__col">
+        <p class="footer__brand">KALA<sup>®</sup></p>
+        <p class="footer__tag">Atelier pakaian limiter.<br />Bandung — Jakarta.</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Studio</p>
+        <a href="#cerita" data-cursor>Cerita</a>
+        <a href="#lookbook" data-cursor>Lookbook</a>
+        <a href="#values" data-cursor>Nilai</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Sosial</p>
+        <a href="#" data-cursor>Instagram</a>
+        <a href="#" data-cursor>TikTok</a>
+        <a href="#" data-cursor>Pinterest</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Kontak</p>
+        <a href="mailto:studio@kala.example" data-cursor>studio@kala.example</a>
+        <span>Jl. Kapsul No. 001, Bandung</span>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <span>© 2026 KALA Atelier</span>
+      <span>Dijahit perlahan di Bandung</span>
+      <a href="#top" data-cursor>Kembali ke atas ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .values { padding-block: var(--space-xl); background: var(--color-paper-2); }
+  .values__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .value { border-top: 2px solid var(--color-ink); padding-top: var(--space-sm); }
+  .value__no { font-size: var(--text-xs); letter-spacing: 0.24em; color: var(--color-accent); margin-bottom: var(--space-xs); }
+  .value h3 { font-size: var(--text-xl); margin-bottom: var(--space-xs); }
+  .value__desc { font-size: var(--text-sm); color: var(--color-muted); max-width: 30ch; }
+
+  /* footer --------------------------------------------------------- */
+  .footer {
+    background: var(--color-paper);
+    padding-block: var(--space-xl) var(--space-md);
+    border-top: var(--rule-hairline);
+  }
+  .footer__cta { text-align: center; max-width: 720px; margin-inline: auto; }
+  .footer__title { font-size: var(--text-3xl); margin-bottom: var(--space-md); }
+
+  .footer__form {
+    display: flex;
+    gap: var(--space-xs);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .footer__form input {
+    flex: 1 1 260px;
+    max-width: 360px;
+    padding: 0.9em 1.4em;
+    font: inherit;
+    font-size: var(--text-sm);
+    background: transparent;
+    border: var(--rule-hairline);
+    border-radius: 999px;
+    color: inherit;
+  }
+  .footer__form input:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .footer__form input:user-invalid { border-color: var(--color-clay); }
+
+  .footer__formnote {
+    min-height: 1.5em;
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .footer__meta {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: var(--rule-hairline);
+  }
+  .footer__brand { font-family: var(--font-display); font-size: var(--text-lg); }
+  .footer__brand sup { font-size: 0.5em; }
+  .footer__tag { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+  .footer__head {
+    font-size: var(--text-xs);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-xs);
+  }
+  .footer__col { display: grid; gap: 0.35rem; align-content: start; font-size: var(--text-sm); }
+  .footer__col a { width: fit-content; position: relative; }
+  .footer__col a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 100%; height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .footer__col a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    justify-content: space-between;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: var(--rule-hairline);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .values__grid { grid-template-columns: 1fr; }
+    .footer__meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .footer__meta { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('poForm') as HTMLFormElement | null;
+  const note = document.getElementById('formNote');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!note) return;
+    note.textContent = ok
+      ? 'Tercatat. Kami kirim satu pengingat — tanpa spam.'
+      : 'Cek lagi format emailnya, ya.';
+  });
+</script>
